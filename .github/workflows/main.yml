@@ -27,6 +27,8 @@ jobs:
         uses: android-actions/setup-android@v4
         with:
           packages: platform-tools
+            platforms;android-35
+            build-tools;35.0.0
   
 
       - name: Extract Android Project
@@ -47,11 +49,12 @@ jobs:
           DIR=$(dirname "$SETTINGS")
           echo "dir=$DIR" >> "$GITHUB_OUTPUT"
 
-      - name: Build APK
-        run: |
-          cd "${{ steps.project.outputs.dir }}"
-          chmod +x gradlew
-          ./gradlew assembleDebug
+      - name: Set up Gradle
+        uses:
+      gradle/actions/setup-gradle@v4
+        with:
+            gradle-version: "8.9"
+            
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
